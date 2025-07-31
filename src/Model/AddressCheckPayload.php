@@ -16,8 +16,10 @@ namespace Endereco\Shopware6Client\Model;
  * - null: The country has no states/subdivisions
  * - empty string: The country has states but none was selected
  * - string value: A specific state/subdivision was selected
+ *
+ * @deprecated Use AddressCheckPayloadCombined or AddressCheckPayloadSplit instead
  */
-class AddressCheckPayload
+class AddressCheckPayload implements AddressCheckPayloadInterface
 {
     /**
      * The country code (ISO format) for the address
@@ -128,5 +130,15 @@ class AddressCheckPayload
     public function toJSON(): string
     {
         return json_encode($this->data(), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+    }
+
+    /**
+     * Returns the format type of this payload.
+     *
+     * @return string Always returns FORMAT_COMBINED for backward compatibility
+     */
+    public function getFormatType(): string
+    {
+        return self::FORMAT_COMBINED;
     }
 }
